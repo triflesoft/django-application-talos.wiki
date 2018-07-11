@@ -1,3 +1,6 @@
+* [Data Transfer Objects](#data-transfer-objects)
+* [Endpoints](#endpoints)
+
 # Data Transfer Objects
 
 * [Identity Directory](#identity-directory-dto)

@@ -17,7 +17,7 @@
 ***
 
 ## Identity Directory DTO
-### Read
+### GET
     {
         "id": <UUID>,
         "type": "basic",
@@ -26,7 +26,7 @@
     }
 
 ## Credential Directory DTO
-### Read
+### GET
     {
         "id": <UUID>,
         "type": "basic" | "one-time-password" | "token" | "subnet",
@@ -35,14 +35,14 @@
     }
 
 ## Basic Identity DTO
-### Read
+### GET
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
         "username": <string>
     }
 
-### Write
+### POST/PUT/PATCH
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
@@ -50,13 +50,13 @@
     }
 
 ## Basic Credential DTO
-### Read
+### GET
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
     }
 
-### Write
+### POST/PUT/PATCH
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
@@ -65,7 +65,7 @@
     }
 
 ## One Time Password Credential DTO
-### Read
+### GET
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
@@ -73,7 +73,7 @@
         "binding-data": <string>
     }
 
-### Write
+### POST/PUT/PATCH
     {
         "_is_saved": <boolean>,
         "id": <UUID>
@@ -84,12 +84,12 @@
 ## Subnet Credential DTO
 
 ## One Time Password Message DTO
-### Read
+### GET
     {
         "id": <UUID>
     }
 
-### Write
+### POST/PUT/PATCH
     {
         "action": 
             "email_validate" |
@@ -107,7 +107,7 @@
     }
 
 ## Principal DTO
-### Read
+### GET
 
     {
         "_is_saved": <boolean>,
@@ -139,7 +139,7 @@
         }
     }
 
-### Write
+### POST/PUT/PATCH
 
     {
         "_is_saved": <boolean>,
@@ -178,7 +178,7 @@
 
 
 ## Session DTO
-### Read
+### GET
     {
         "id": <UUID>,
         "principal": <Prncipal>,
@@ -189,7 +189,7 @@
         ]
     }
 
-### Write
+### POST/PUT/PATCH
     {
         "identities": {
             "basic": [
@@ -307,7 +307,14 @@
         "status": 200,
         "data": <Session>
     }
+### DELETE
+#### Request
+    DELETE /session/current
 
+    {
+    }
+#### Response
+    204 OK
 ***
 
 ## Principal Endpoint

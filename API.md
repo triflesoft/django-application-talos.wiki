@@ -1,22 +1,236 @@
-# Endpoints
-* [Directory, Identity](#directoryidentity) (GET)
-* [Directory, Credential](#directorycredential) (GET)
+# Data Transfer Objects
 
-* [Session](#session) (GET, PUT, PATCH)
-* [Session Principal](#sessionprincipal) (GET, POST, PATCH)
-* [Session Identity Basic](#sessionidentitybasic) (POST)
-* [Session Credential Basic](#sessioncredentialbasic) (POST)
-* [Session Credential OTP](#sessioncredentialotp) (POST)
-* [Session Credential OTP Message](#sessioncredentialotpmessage) (POST)
+* [Identity Directory](#identity-directory-dto)
+* [Credential Directory](#credential-directory-dto)
+* [Basic Identity](#basic-identity-dto)
+* [Basic Credential](#basic-credential-dto)
+* [One Time Password Credential](#one-time-password-credential-dto)
+* [Token Credential](#token-credential-dto)
+* [Subnet Credential](#subnet-credential-dto)
+* [One Time Password Message](#one-time-password-message-dto)
+* [Principal](#principal-dto)
+* [Session](#session-dto)
 
-* [Principal](#principal) (GET, POST, PATCH)
-
-* [Identity Basic](#identitybasic) (POST)
-* [Credential Basic](#credentialbasic) (GET, POST, PATCH)
-* [Credential OTP](#credentialotp) (GET, POST, PATCH)
-* [Credential OTP Message](#credentialotpmessage) (POST)
 ***
-## /directory/identity/
+
+## Identity Directory DTO
+### Read
+    {
+        "id": <UUID>,
+        "type": "basic",
+        "code": <string>,
+        "name": <string>
+    }
+
+## Credential Directory DTO
+### Read
+    {
+        "id": <UUID>,
+        "type": "basic" | "one-time-password" | "token" | "subnet",
+        "code": <string>,
+        "name": <string>
+    }
+
+## Basic Identity DTO
+### Read
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "username": <string>
+    }
+
+### Write
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "username": <string>
+    }
+
+## Basic Credential DTO
+### Read
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+    }
+
+### Write
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "old_password": <string>,
+        "password": <string>
+    }
+
+## One Time Password Credential DTO
+### Read
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "type": "online-none" | "offline-qr",
+        "binding-data": <string>
+    }
+
+### Write
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>
+    }
+
+## Token Credential DTO
+
+## Subnet Credential DTO
+
+## One Time Password Message DTO
+### Read
+    {
+        "id": <UUID>
+    }
+
+### Write
+    {
+        "action": 
+            "email_validate" |
+            "email_change" |
+            "email_reset" |
+            "phone_validate" |
+            "phone_change" |
+            "phone_reset" |
+            "basic_credential_validate" |
+            "basic_credential_change" |
+            "basic_credential_reset" |
+            "otp_credential_validate" |
+            "otp_credential_change" |
+            "otp_credential_reset"
+    }
+
+## Principal DTO
+### Read
+
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "email": <string>,
+        "phone": <string>,
+        "brief_name": <string>,
+        "full_name": <string>,
+
+        "identities": {
+            "basic": [
+                <basic-identity>
+            ]
+        },
+
+        "credentials": {
+            "basic": [
+                <BasicCredential>
+            ],
+            "one-time-password": [
+                <OneTimePasswordCredential>
+            ],
+            "token": [
+                <TokenCredential>
+            ],
+            "subnet": [
+                <SubnetCredential>
+            ]
+        }
+    }
+
+### Write
+
+    {
+        "_is_saved": <boolean>,
+        "id": <UUID>,
+        "email": <string>,
+        "phone": <string>,
+        "brief_name": <string>,
+        "full_name": <string>,
+
+        "identities": {
+            "basic": [
+                <basic-identity>
+            ]
+        },
+
+        "credentials": {
+            "basic": [
+                <BasicCredential>
+            ],
+            "one-time-password": [
+                <OneTimePasswordCredential>
+            ],
+            "token": [
+                <TokenCredential>
+            ],
+            "subnet": [
+                <SubnetCredential>
+            ]
+        },
+
+        // shortcuts
+        "basic_username": <string>,
+        "basic_password": <string>,
+        "one_time_password": <boolean>
+    }
+
+
+## Session DTO
+### Read
+    {
+        "id": <UUID>,
+        "principal": <Prncipal>,
+        "evidences": [
+            "authenticated",
+            "knowledge_factor",
+            "knowledge_factor_password"
+        ]
+    }
+
+### Write
+    {
+        "identities": {
+            "basic": [
+                <BasicIdentity>
+            ]
+        },
+        "credentials": {
+            "basic": [
+                <BasicCredential>
+            ],
+            "one-time-password": [
+                <OneTimePasswordCredential>
+            ],
+            "token": [
+                <TokenCredential>
+            ],
+            "subnet": [
+                <SubnetCredential>
+            ]
+        },
+
+        // shortcuts
+        "basic_username": <string>,
+        "basic_password": <string>,
+        "one_time_password": <boolean>
+    }
+
+# Endpoints
+
+* [Directory, Identity](#identity-directory-endpoint) (GET)
+* [Directory, Credential](#credential-directory-endpoint) (GET)
+
+* [Session](#session-endpoint) (GET, PUT, PATCH)
+
+* [Principal](#principal-endpoint) (GET, POST, PATCH)
+
+* [Basic Identity](#basic-identity-endpoint) (POST)
+* [Basic Credential](#basic-credential-endpoint) (GET, POST, PATCH)
+* [One Time Password Credential](#one-time-password-credential-endpoint) (GET, POST, PATCH)
+* [One Time Password Credential Message](#one-time-password-credential-message-endpoint) (POST)
+
+***
+
+## Identity Directory Endpoint
 ### GET
 #### Request
     GET /directory/identity/
@@ -25,15 +239,14 @@
 
     {
         "status": 200,
-        "result": {
-            "basic": {
-                "basic_internal": "<UUID>",
-                "ldap": "<UUID>"
-            }
-        }
+        "data": [
+            <IdentityDirectory>
+        ]
     }
+
 ***
-## /directory/credential/
+
+## Credential Directory Endpoint
 ### GET
 #### Request
     GET /directory/credential/
@@ -42,269 +255,66 @@
 
     {
         "status": 200,
-        "result": {
-            "basic": {
-                "basic_internal": "<UUID>"
-            },
-            "subnet": {
-                "subnet_internal": "<UUID>"
-            },
-            "otp": {
-                "onetimepassword_internal_phone_sms": "<UUID>",
-                "onetimepassword_internal_google_authenticator": "<UUID>"
-            },
-            "token": {
-                "token_internal_access_token": "<UUID>",
-                "token_internal_ssl_certificate": "<UUID>"
-            }
-        }
+        "data": [
+            <CredentialDirectory>
+        ]
     }
+
 ***
-## /session/
+
+## Session Endpoint
 ### GET
 #### Request
-    GET /session
+    GET /session/current
 #### Response
     200 OK
 
     {
         "status": 200,
-        "result": {
-            "id": <UUID>,
-            "principal_id": <UUID>,
-            "evidences": [
-                "authenticated",
-                "knowledge_factor",
-                "knowledge_factor_password"
-            ]
-        }
+        "data": <Session>
     }
 ### PUT
 #### Request
-    PUT /session
+    PUT /session/current
 
     {
-        "identities": {
-            "basic_internal": { "username": "customer" }
-        },
-        "credentials": {
-            "basic_internal": { "password": "p@$$w0rd" }
-        }
+        "data": <Session>
     }
 #### Response
     200 OK
-    Location: /session
+    Location: /session/current
 
     {
         "status": 200,
-        "result": {
-            "id": <UUID>,
-            "evidences": [
-                "authenticated",
-                "knowledge_factor",
-                "knowledge_factor_password"
-            ]
-        }
+        "data": <Session>
     }
 ### PATCH
 #### Request
-    PATCH /session
+    PATCH /session/current
     X-OTP-Message: <UUID> Text
 
     {
-        "credentials": {
-            "onetimepassword_internal_phone_sms": {}
-        }
+        "data": <Session>
     }
 #### Response
     200 OK
-    Location: /session
+    Location: /session/current
 
     {
         "status": 200,
-        "result": {
-            "id": <UUID>,
-            "evidences": [
-                "authenticated",
-                "knowledge_factor",
-                "knowledge_factor_password",
-                "ownership_factor",
-                "ownership_factor_otp_token",
-                "ownership_factor_google_authenticator"
-            ]
-        }
+        "data": <Session>
     }
+
 ***
-## /session/principal/
-### GET
-#### Request
-    GET /session/principal/<UUID>
-#### Response
-    {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???",
-    }
-### POST
-#### Request
-    POST /session/principal/
 
-    {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???",
-    }
-#### Response
-    201 Created
-    Location: /session/principal/<UUID>
-
-    {
-        "status": 201,
-        "result": {
-            "id": "<UUID>"
-        }
-    }
-### PATCH
-#### Request
-    PATCH /session/principal/<UUID>
-
-    {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???",
-    }
-#### Response
-    200 OK
-
-    {
-        "status": 200,
-        "result": {
-            "id": "<UUID>"
-        }
-    }
-***
-## /session/identity/basic/
-### POST
-#### Request
-    POST /session/identity/basic/
-
-    {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "username": "!!!"
-    }
-#### Response
-    201 Created
-    Location: /session/identity/basic/<UUID>
-
-    {
-        "status": 201,
-        "result": {
-            "id": <UUID>
-        }
-    }
-***
-## /session/credential/basic/
-### POST
-#### Request
-    POST /session/credential/basic/
-
-    {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "password": "!!!"
-    }
-#### Response
-    201 Created
-    Location: /session/credential/basic/<UUID>
-
-    {
-        "status": 201,
-        "result": {
-            "id": <UUID>
-        }
-    }
-***
-## /session/credential/otp/
-### POST
-#### Request
-    POST /session/credential/otp/
-
-    {
-        "principal_id": "!!!",
-        "directory_id": "!!!"
-    }
-#### Response
-    201 Created
-    Location: /session/credential/otp/<UUID>
-
-    {
-        "status": 201,
-        "result": {
-            "id": "<UUID>",
-            "type": "online-qr|offline-none",
-            "binding-data": "<QR code>"
-        }
-    }
-***
-## /session/credential/otp/message
-### POST
-#### Request
-    POST /session/credential/otp/<UUID>/message
-
-    {
-        "action": "!!!
-            email_validate|
-            email_change|
-            email_reset|
-            phone_validate|
-            phone_change|
-            phone_reset|
-            basic_credential_validate|
-            basic_credential_change|
-            basic_credential_reset|
-            otp_credential_validate|
-            otp_credential_change|
-            otp_credential_reset",
-    }
-#### Response
-    201 Created
-    Location: /session/credential/otp/<UUID>/message/<UUID>
-
-    {
-        "status": 201,
-        "result": {
-            "id": "<UUID>"
-        }
-    }
-***
-## /principal/
+## Principal Endpoint
 ### GET
 #### Request
     GET /principal/<UUID or me>
 #### Response
     {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???",
-
-        "identities": {
-            "basic_internal": [
-                { "id": "<UUID>", username": "test@example.com" }
-            ]
-        },
-        "credentials": [
-            "basic_internal": [
-                { "id": "<UUID>" }
-            ],
-            "onetimepassword_internal_phone_sms": [
-                { "id": "<UUID>" }
-            ]
-        ]
+        "status": 200,
+        "data": <Principal>
     }
 ### POST
 #### Request
@@ -314,24 +324,7 @@
     X-OTP-Message: <UUID> Text
 
     {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???",
-
-        "identities": {
-            "basic_internal": [
-                { "id": "<UUID>" }
-            ]
-        },
-        "credentials": [
-            "basic_internal": [
-                { "id": "<UUID>" }
-            ],
-            "onetimepassword_internal_phone_sms": [
-                { "id": "<UUID>" }
-            ]
-        ]
+        "data": <Principal>
     }
 #### Response
     201 Created
@@ -339,9 +332,7 @@
 
     {
         "status": 201,
-        "result": {
-            "id": <UUID>
-        }
+        "data": <Principal>
     }
 ### PATCH
 #### Request
@@ -349,31 +340,26 @@
     X-OTP-Message: <UUID> Text
 
     {
-        "email": "???",
-        "phone": "???",
-        "brief_name": "???",
-        "full_name": "???"
+        "data": <Principal>
     }
 #### Response
     200 OK
     Location: /principal/<UUID>
 
     {
-        "status": 201,
-        "result": {
-            "id": <UUID>
-        }
+        "status": 200,
+        "data": <Principal>
     }
+
 ***
-## /identity/basic/
+
+## Basic Identity Endpoint
 ### POST
 #### Request
     POST /identity/basic/
 
     {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "username": "!!!"
+        "data": <BasicIdentity>
     }
 #### Response
     201 Created
@@ -381,9 +367,7 @@
 
     {
         "status": 201,
-        "result": {
-            "id": <UUID>
-        }
+        "data": <BasicIdentity>
     }
 ### PATCH
 #### Request
@@ -391,29 +375,25 @@
     X-OTP-Message: <UUID> Text
 
     {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "username": "!!!"
+        "data": <BasicIdentity>
     }
 #### Response
     200 OK
 
     {
         "status": 200,
-        "result": {
-            "id": <UUID>
-        }
+        "data": <BasicIdentity>
     }
+
 ***
-## /credential/basic/
+
+## Basic Credential Endpoint
 ### POST
 #### Request
     POST /credential/basic/
 
     {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "password": "!!!"
+        "data": <BasicCredential>
     }
 #### Response
     201 Created
@@ -421,9 +401,7 @@
 
     {
         "status": 201,
-        "result": {
-            "id": <UUID>
-        }
+        "data": <BasicCredential>
     }
 ### PATCH
 #### Request
@@ -431,76 +409,57 @@
     X-OTP-Message: <UUID> Text
 
     {
-        "principal_id": "!!!",
-        "directory_id": "!!!",
-        "old_password": "???",
-        "password": "!!!"
+        "data": <BasicCredential>
     }
 #### Response
     200 OK
 
     {
         "status": 200,
-        "result": {
-            "id": <UUID>
-        }
+        "data": <BasicCredential>
     }
+
 ***
-## /credential/otp/
+
+## One Time Password Credential
 ### GET
 #### Request
 #### Response
 ### POST
 #### Request
-    POST /credential/otp/
-    Content-Location: /session/credential/otp/<UUID>
+    POST /credential/one-time-password/
+    Content-Location: /session/credential/one-time-password/<UUID>
     X-OTP-Message: <UUID> Text
 
     {
-        "principal_id": "!!!",
-        "directory_id": "!!!"
+        "data": <OneTimePasswordCredential>
     }
 #### Response
     201 Created
-    Location: /credential/otp/<UUID>
+    Location: /credential/one-time-password/<UUID>
 
     {
         "status": 201,
-        "result": {
-            "id": <UUID>,
-            "type": online-qr|offline-none,
-            "binding-data": "<QR code>"
-        }
+        "data": <OneTimePasswordCredential>
     }
+
 ***
-## /credential/otp/message
+
+## One Time Password Credential Message Endpoint
 ### POST
 #### Request
-    POST /credential/otp/<UUID>/message
+    POST /credential/one-time-password/<UUID>/message
 
     {
-        "action": "!!!
-            email_validate|
-            email_change|
-            email_reset|
-            phone_validate|
-            phone_change|
-            phone_reset|
-            basic_credential_validate|
-            basic_credential_change|
-            basic_credential_reset|
-            otp_credential_validate|
-            otp_credential_change|
-            otp_credential_reset",
+        "data": <OneTimePasswordCredentialMessage>
     }
 #### Response
     201 Created
-    Location: /credential/otp/<UUID>/message/<UUID>
+    Location: /credential/one-time-password/<UUID>/message/<UUID>
 
     {
         "status": 201,
-        "result": {
-            "id": "<UUID>"
-        }
+        "data": <OneTimePasswordCredentialMessage>
     }
+
 ***

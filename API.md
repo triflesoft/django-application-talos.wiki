@@ -39,6 +39,7 @@
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
+        "principal_id": <UUID>,
         "username": <string>
     }
 
@@ -46,6 +47,7 @@
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
+        "principal_id": <UUID>,
         "username": <string>
     }
 
@@ -54,12 +56,14 @@
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
+        "principal_id": <UUID>
     }
 
 ### POST/PUT/PATCH
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
+        "principal_id": <UUID>,
         "old_password": <string>,
         "password": <string>
     }
@@ -69,6 +73,7 @@
     {
         "_is_saved": <boolean>,
         "id": <UUID>,
+        "principal_id": <UUID>,
         "type": "online-none" | "offline-qr",
         "binding-data": <string>
     }
@@ -76,7 +81,8 @@
 ### POST/PUT/PATCH
     {
         "_is_saved": <boolean>,
-        "id": <UUID>
+        "id": <UUID>,
+        "principal_id": <UUID>
     }
 
 ## Token Credential DTO
@@ -91,7 +97,7 @@
 
 ### POST/PUT/PATCH
     {
-        "action": 
+        "purpose": 
             "email_validate" |
             "email_change" |
             "email_reset" |
@@ -119,24 +125,29 @@
 
         "identities": {
             "basic": [
-                <basic-identity>
+                <BasicIdentity>, <BasicIdentity>
             ]
         },
 
         "credentials": {
             "basic": [
-                <BasicCredential>
+                <BasicCredential>, <BasicCredential>
             ],
             "one-time-password": [
-                <OneTimePasswordCredential>
+                <OneTimePasswordCredential>, <OneTimePasswordCredential>
             ],
             "token": [
-                <TokenCredential>
+                <TokenCredential>, <TokenCredential>
             ],
             "subnet": [
-                <SubnetCredential>
+                <SubnetCredential>, <SubnetCredential>
             ]
-        }
+        },
+
+        // shortcuts
+        "_basic_username_text": <string>,
+        "_has_basic_password": <boolean>,
+        "_has_one_time_password": <boolean>
     }
 
 ### POST/PUT/PATCH
@@ -151,29 +162,29 @@
 
         "identities": {
             "basic": [
-                <basic-identity>
+                <BasicIdentity>, <BasicIdentity>
             ]
         },
 
         "credentials": {
             "basic": [
-                <BasicCredential>
+                <BasicCredential>, <BasicCredential>
             ],
             "one-time-password": [
-                <OneTimePasswordCredential>
+                <OneTimePasswordCredential>, <OneTimePasswordCredential>
             ],
             "token": [
-                <TokenCredential>
+                <TokenCredential>, <TokenCredential>
             ],
             "subnet": [
-                <SubnetCredential>
+                <SubnetCredential>, <SubnetCredential>
             ]
         },
 
         // shortcuts
-        "basic_username": <string>,
-        "basic_password": <string>,
-        "one_time_password": <boolean>
+        "_basic_username_text": <string>,
+        "_basic_password_text": <string>,
+        "_has_one_time_password": <boolean>
     }
 
 
@@ -181,7 +192,7 @@
 ### GET
     {
         "id": <UUID>,
-        "principal": <Prncipal>,
+        "principal": <Principal>,
         "evidences": [
             "authenticated",
             "knowledge_factor",
@@ -193,21 +204,18 @@
     {
         "identities": {
             "basic": [
-                <BasicIdentity>
+                <BasicIdentity>, <BasicIdentity>
             ]
         },
         "credentials": {
             "basic": [
-                <BasicCredential>
+                <BasicCredential>, <BasicCredential>
             ],
             "one-time-password": [
-                <OneTimePasswordCredential>
+                <OneTimePasswordCredential>, <OneTimePasswordCredential>
             ],
             "token": [
-                <TokenCredential>
-            ],
-            "subnet": [
-                <SubnetCredential>
+                <TokenCredential>, <TokenCredential>
             ]
         },
 

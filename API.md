@@ -147,7 +147,8 @@
         // shortcuts
         "_basic_username_text": <string>,
         "_has_basic_password": <boolean>,
-        "_has_one_time_password": <boolean>
+        "_has_phone_sms_one_time_password": <boolean>
+        "_has_google_authenticator_one_time_password": <boolean>
     }
 
 ### POST/PUT/PATCH
@@ -184,7 +185,8 @@
         // shortcuts
         "_basic_username_text": <string>,
         "_basic_password_text": <string>,
-        "_has_one_time_password": <boolean>
+        "_has_phone_sms_one_time_password": <boolean>
+        "_has_google_authenticator_one_time_password": <boolean>
     }
 
 
@@ -220,9 +222,10 @@
         },
 
         // shortcuts
-        "basic_username": <string>,
-        "basic_password": <string>,
-        "one_time_password": <boolean>
+        "_basic_username_text": <string>,
+        "_basic_password_text": <string>,
+        "_has_phone_sms_one_time_password": <boolean>
+        "_has_google_authenticator_one_time_password": <boolean>
     }
 
 # Endpoints

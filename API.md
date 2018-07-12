@@ -92,11 +92,13 @@
 ## One Time Password Message DTO
 ### GET
     {
-        "id": <UUID>
+        "id": <UUID>,
+        "credential_id": <UUID>
     }
 
 ### POST/PUT/PATCH
     {
+        "credential_id": <UUID>,
         "purpose": 
             "email_validate" |
             "email_change" |
